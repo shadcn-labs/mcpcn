@@ -142,19 +142,23 @@ export const SubscribePrompt = () => {
           </div>
 
           <Button
-            asChild
+            nativeButton={false}
             variant="link"
             className="text-muted-foreground hover:text-foreground h-auto w-fit gap-1 p-0 px-0 text-xs font-medium hover:no-underline has-[>svg]:px-0"
-          >
-            <a
-              href={addQueryParams(LINK.SHADCN_WEEKLY_LATEST_ISSUE, UTM_PARAMS)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Read the latest issue
-              <ArrowUpRightIcon aria-hidden="true" className="size-3" />
-            </a>
-          </Button>
+            render={
+              <a
+                href={addQueryParams(
+                  LINK.SHADCN_WEEKLY_LATEST_ISSUE,
+                  UTM_PARAMS
+                )}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Read the latest issue
+                <ArrowUpRightIcon aria-hidden="true" className="size-3" />
+              </a>
+            }
+          />
 
           {status === "success" ? (
             <output className="bg-muted/60 flex flex-col gap-1 rounded-lg p-3">
@@ -227,37 +231,39 @@ export const SubscribePrompt = () => {
 
           <div className="flex gap-2">
             <Button
-              asChild
+              nativeButton={false}
               size="sm"
               variant="outline"
               className="flex-1 justify-center"
-            >
-              <a
-                href={addQueryParams(LINK.X_SHADCN_LABS, UTM_PARAMS)}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Follow Shadcn Labs on X"
-              >
-                <XBrandIcon className="size-3.5" />
-                Follow
-              </a>
-            </Button>
+              aria-label="Follow Shadcn Labs on X"
+              render={
+                <a
+                  href={addQueryParams(LINK.X_SHADCN_LABS, UTM_PARAMS)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <XBrandIcon className="size-3.5" />
+                  Follow
+                </a>
+              }
+            />
             <Button
-              asChild
+              nativeButton={false}
               size="sm"
               variant="outline"
               className="flex-1 justify-center"
-            >
-              <a
-                href={addQueryParams(LINK.GITHUB, UTM_PARAMS)}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Star mcpcn on GitHub"
-              >
-                <GithubIcon className="size-3.5" />
-                Star
-              </a>
-            </Button>
+              aria-label="Star mcpcn on GitHub"
+              render={
+                <a
+                  href={addQueryParams(LINK.GITHUB, UTM_PARAMS)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <GithubIcon className="size-3.5" />
+                  Star
+                </a>
+              }
+            />
           </div>
         </motion.dialog>
       ) : null}
